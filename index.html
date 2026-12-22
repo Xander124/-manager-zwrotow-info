@@ -1,156 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manager Zwrotów — informacje o aplikacji</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f4f6f9;
-      color: #222;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 32px 16px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 2px 16px rgba(0,0,0,.10);
-      max-width: 680px;
-      width: 100%;
-      padding: 40px 48px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #ff5a00;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      padding: 3px 10px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      color: #111;
-      margin-bottom: 6px;
-    }
-
-    .version {
-      font-size: 13px;
-      color: #888;
-      margin-bottom: 28px;
-    }
-
-    .section {
-      border-top: 1px solid #eee;
-      padding: 20px 0;
-    }
-
-    .section:last-child { border-bottom: 1px solid #eee; }
-
-    .section h2 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: #aaa;
-      margin-bottom: 10px;
-    }
-
-    .section p, .section li {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #333;
-    }
-
-    .section ul {
-      padding-left: 20px;
-    }
-
-    .section ul li { margin-bottom: 4px; }
-
-    a { color: #ff5a00; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 6px;
-      font-size: 15px;
-    }
-    .row .label {
-      min-width: 100px;
-      color: #888;
-      font-weight: 500;
-    }
-
-    .footer {
-      margin-top: 28px;
-      font-size: 12px;
-      color: #bbb;
-      text-align: center;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manager Zwrotów – informacje o aplikacji (Allegro REST API)</title>
+<meta name="description" content="Wewnętrzna aplikacja TradeSport.pl do obsługi zwrotów i zamówień Allegro – opis, zakres API, uprawnienia, bezpieczeństwo i kontakt.">
+<style>
+  :root{--ink:#14202e;--ink2:#4a5868;--line:#dbe3ee;--bg:#f5f8fc;--card:#fff;--acc:#1f5fbf;--soft:#eaf1fb}
+  @media (prefers-color-scheme: dark){:root{--ink:#e6edf6;--ink2:#a8b5c5;--line:#2a3544;--bg:#0f151d;--card:#161e29;--acc:#7fb0ff;--soft:#1b2736}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:880px;margin:0 auto;padding:40px 22px 60px}
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:8px}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+  .meta{color:var(--ink2);font-size:14.5px}
+  .tag{display:inline-block;background:var(--soft);color:var(--acc);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;margin-right:6px}
+  h2{font-size:20px;margin:34px 0 8px;padding-top:4px}
+  h2 span{color:var(--acc);margin-right:8px}
+  p,li{color:var(--ink)}
+  ul{padding-left:22px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);font-weight:650}
+  tr:last-child td{border-bottom:0}
+  code{font:14px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:5px;word-break:break-word}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+  a{color:var(--acc)}
+</style>
 </head>
 <body>
-  <div class="card">
+<main>
+<header>
+  <h1>Manager Zwrotów</h1>
+  <div class="meta"><span class="tag">Aplikacja wewnętrzna</span><span class="tag">wersja 1.0.1</span> TradeSport.pl · aplikacja na własne potrzeby, nieudostępniana innym sprzedającym</div>
+</header>
 
-    <div class="badge">Allegro REST API — informacje o aplikacji</div>
-    <h1>Manager Zwrotów</h1>
-    <p class="version">Wersja 1.0.1 &nbsp;·&nbsp; Aplikacja wewnętrzna</p>
+<h2><span>1.</span>Opis i cel aplikacji</h2>
+<p>Manager Zwrotów to wewnętrzne narzędzie firmy TradeSport.pl do obsługi zwrotów i zamówień z naszych własnych kont sprzedawcy na Allegro.
+Działa jako moduł firmowego systemu OneMart, uruchomionego na serwerze firmy. Korzystają z niego wyłącznie pracownicy TradeSport.pl.</p>
+<p>Aplikacja pobiera z Allegro zamówienia i zwroty klientów, łączy je z dokumentami sprzedaży w systemie Subiekt GT (InsERT) oraz z danymi BaseLinkera.
+Na tej podstawie pracownicy wyszukują zwrot (po numerze zamówienia, loginie kupującego, numerze paczki), skanują zwrócone towary i przygotowują dokumenty korekt (ZW / KFS) w Subiekcie GT.</p>
 
-    <div class="section">
-      <h2>Właściciel i kontakt</h2>
-      <div class="row"><span class="label">Właściciel</span><span>Sławomir Dziedzic</span></div>
-      <div class="row"><span class="label">E-mail</span>
-        <span><a href="mailto:slawomir.dziedzic@tradesport.pl">slawomir.dziedzic@tradesport.pl</a></span>
-      </div>
-    </div>
+<h2><span>2.</span>Zakres funkcjonalny</h2>
+<ul>
+  <li>Pobieranie zamówień z naszych kont Allegro – do powiązania zwrotu z dokumentem sprzedaży.</li>
+  <li>Pobieranie listy zwrotów klientów i szczegółów pojedynczego zwrotu (pozycje, ilości, powód zwrotu, numer przesyłki).</li>
+  <li>Pobieranie formularza zwrotu (PDF) do wydruku przy przyjęciu zwrotu.</li>
+  <li>Automatyczne odświeżanie tokenów dostępu OAuth 2.0.</li>
+</ul>
+<p>Obecnie aplikacja tylko odczytuje dane z Allegro. Funkcje zapisu (oferty, zamówienia, przesyłki, wiadomości) są planowane – opis w punkcie 4.
+Pobieranie odbywa się według harmonogramu (domyślnie kilka razy na dobę) albo ręcznie, z zachowaniem limitów Allegro REST API – po odpowiedzi 429 aplikacja czeka wskazany czas.</p>
 
-    <div class="section">
-      <h2>Cel i opis działania</h2>
-      <p>
-        <strong>Manager Zwrotów</strong> to wewnętrzne narzędzie desktopowe stworzone na potrzeby
-        firmy TradeSport.pl. Aplikacja automatyzuje obsługę zwrotów oraz zamówień
-        złożonych na platformie Allegro, integrując dane z systemem magazynowo-sprzedażowym
-        Subiekt GT (InsERT) oraz platformą BaseLinker.
-      </p>
-    </div>
+<h2><span>3.</span>Sposób połączenia z Allegro</h2>
+<ul>
+  <li>Przepływ <b>OAuth 2.0 Authorization Code</b>. Właściciel konta sprzedawcy loguje się na stronie Allegro i wyraża zgodę na dostęp aplikacji. Aplikacja nie zna i nie przechowuje loginu ani hasła do Allegro.</li>
+  <li>Aplikacja otrzymuje token dostępu (ważny 12 godzin) i refresh token. Token jest używany aż do wygaśnięcia, a następnie odświeżany refresh tokenem.</li>
+  <li>Każde nasze konto sprzedawcy ma osobny klucz aplikacji (Client ID) zarejestrowany na tym koncie.</li>
+  <li>Wszystkie zapytania wysyłane są przez HTTPS do <code>api.allegro.pl</code> z nagłówkiem identyfikującym aplikację:<br>
+      <code>User-Agent: allegro_returns2_&lt;nazwa konta&gt;/1.0.1 (+https://xander124.github.io/-manager-zwrotow-info/)</code></li>
+</ul>
 
-    <div class="section">
-      <h2>Zakres dostępu do Allegro REST API</h2>
-      <ul>
-        <li>Pobieranie listy zwrotów klientów (<code>/order/customer-returns</code>)</li>
-        <li>Pobieranie szczegółów pojedynczych zwrotów</li>
-        <li>Pobieranie zamówień (<code>/order/checkout-forms</code>)</li>
-        <li>Odświeżanie tokenów dostępu OAuth 2.0</li>
-      </ul>
-    </div>
+<h2><span>4.</span>Wykorzystanie API i wymagane uprawnienia</h2>
+<p>Obecnie wdrożone funkcje korzystają z zakresu <code>allegro:api:orders:read</code> i tylko odczytują dane:</p>
+<table>
+  <thead><tr><th>Scope</th><th>Funkcja aplikacji</th><th>Wykorzystanie</th></tr></thead>
+  <tbody>
+    <tr><td><code>allegro:api:orders:read</code></td><td>Obsługa zamówień</td><td><code>GET /order/checkout-forms</code> – zamówienia z naszych kont: numer zamówienia, login i dane kupującego, pozycje, numer przesyłki. Służą do powiązania zwrotu z fakturą lub paragonem.</td></tr>
+    <tr><td><code>allegro:api:orders:read</code></td><td>Obsługa zwrotów</td><td><code>GET /order/customer-returns</code>, <code>GET /order/customer-returns/{id}</code> – lista i szczegóły zwrotów: pozycje, ilości, powód, status, przesyłka zwrotna.</td></tr>
+    <tr><td><code>allegro:api:orders:read</code></td><td>Wydruk formularza zwrotu</td><td><code>GET /order/customer-returns/{id}/files</code> – formularz zwrotu w PDF, drukowany przy przyjęciu zwrotu.</td></tr>
+  </tbody>
+</table>
 
-    <div class="section">
-      <h2>Sposób użycia danych</h2>
-      <p>
-        Pobrane dane są zapisywane wyłącznie w lokalnej, szyfrowanej bazie danych
-        na komputerze operatora. Dane nie są udostępniane osobom trzecim ani
-        przesyłane na zewnętrzne serwery. Aplikacja działa wyłącznie w imieniu
-        właściciela kont sprzedawcy w serwisie Allegro.
-      </p>
-    </div>
+<p style="margin-top:18px">Pozostałe uprawnienia przypisane do aplikacji są przeznaczone dla kolejnych funkcji systemu OneMart, rozwijanych na potrzeby naszej sprzedaży na Allegro.
+Każde z nich będzie używane wyłącznie na naszych własnych kontach sprzedawcy. Stan wykorzystania aktualizujemy na tej stronie wraz z wdrożeniem danej funkcji.</p>
+<table>
+  <thead><tr><th>Obszar</th><th>Scope</th><th>Funkcja aplikacji</th><th>Stan</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="2">Zarządzanie ofertami</td><td><code>allegro:api:sale:offers:read</code></td><td>Odczyt naszych ofert – powiązanie ofert z towarami w Subiekcie GT, kontrola cen i stanów.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:sale:offers:write</code></td><td>Aktualizacja cen i stanów magazynowych w ofertach na podstawie danych z Subiekta GT, wystawianie i zamykanie ofert.</td><td>planowane</td></tr>
+    <tr><td rowspan="2">Ustawienia sprzedaży</td><td><code>allegro:api:sale:settings:read</code></td><td>Odczyt cenników dostawy, warunków zwrotów, reklamacji i gwarancji – do wystawiania ofert.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:sale:settings:write</code></td><td>Utrzymywanie cenników dostawy i warunków sprzedaży z jednego miejsca dla naszych kont.</td><td>planowane</td></tr>
+    <tr><td rowspan="2">Promowanie ofert</td><td><code>allegro:api:ads</code></td><td>Raporty kampanii Allegro Ads (koszty i sprzedaż) w zestawieniach sprzedaży.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:campaigns</code></td><td>Zgłaszanie naszych ofert do oznaczeń i programów specjalnych Allegro.</td><td>planowane</td></tr>
+    <tr><td rowspan="4">Zamówienia i obsługa posprzedażowa</td><td><code>allegro:api:orders:read</code></td><td>Zamówienia, zwroty klientów i formularz zwrotu (opis w tabeli powyżej).</td><td><b>używane</b></td></tr>
+    <tr><td><code>allegro:api:orders:write</code></td><td>Zmiana statusu realizacji zamówień, dodawanie numerów przesyłek, odrzucanie zwrotów po weryfikacji towaru.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:ratings</code></td><td>Odczyt ocen i komentarzy, odpowiadanie na oceny.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:disputes</code></td><td>Obsługa dyskusji i reklamacji kupujących przy zwrotach.</td><td>planowane</td></tr>
+    <tr><td rowspan="3">Finanse i płatności</td><td><code>allegro:api:billing:read</code></td><td>Odczyt opłat i prowizji Allegro – do rozliczeń i zestawień kosztów sprzedaży.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:payments:read</code></td><td>Odczyt historii płatności – uzgadnianie wpłat z dokumentami sprzedaży.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:payments:write</code></td><td>Zwrot wpłaty kupującemu po przyjęciu zwrotu i wystawieniu korekty (zlecany przez pracownika).</td><td>planowane</td></tr>
+    <tr><td rowspan="2">Dane osobowe</td><td><code>allegro:api:profile:read</code></td><td>Odczyt danych naszego konta sprzedawcy (identyfikacja konta w systemie).</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:profile:write</code></td><td>Aktualizacja danych naszego konta sprzedawcy.</td><td>planowane</td></tr>
+    <tr><td>Licytacje i zakupy</td><td><code>allegro:api:bids</code></td><td>Zakupy firmowe na Allegro realizowane z naszych kont.</td><td>planowane</td></tr>
+    <tr><td>Zarządzanie wiadomościami</td><td><code>allegro:api:messaging</code></td><td>Wiadomości z kupującymi w sprawie zwrotów i zamówień, z załącznikami (np. korekta).</td><td>planowane</td></tr>
+    <tr><td rowspan="2">One Fulfillment</td><td><code>allegro:api:fulfillment:read</code></td><td>Odczyt awiz i stanów magazynowych w One Fulfillment.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:fulfillment:write</code></td><td>Tworzenie awiz dostaw do One Fulfillment.</td><td>planowane</td></tr>
+    <tr><td rowspan="2">Zarządzanie przesyłkami</td><td><code>allegro:api:shipments:read</code></td><td>Odczyt przesyłek, etykiet i protokołów – śledzenie paczek zwrotnych i wysyłek.</td><td>planowane</td></tr>
+    <tr><td><code>allegro:api:shipments:write</code></td><td>Tworzenie przesyłek i etykiet (Wysyłam z Allegro).</td><td>planowane</td></tr>
+  </tbody>
+</table>
 
-    <p class="footer">© 2026 Sławomir Dziedzic &nbsp;·&nbsp; Aplikacja wewnętrzna — nie jest produktem publicznym</p>
+<h2><span>5.</span>Dostęp i bezpieczeństwo danych</h2>
+<ul>
+  <li>Aplikacja działa na serwerze firmy. Dostęp mają tylko pracownicy TradeSport.pl z indywidualnym kontem w systemie OneMart; uprawnienia do modułu zwrotów i do jego ustawień nadaje administrator.</li>
+  <li>Client ID, Client Secret, tokeny OAuth oraz dane pobrane z Allegro przechowywane są w zaszyfrowanej bazie danych (SQLCipher) na serwerze firmy. Hasła w ustawieniach systemu są zaszyfrowane i domyślnie ukryte.</li>
+  <li>Tokeny i klucze nie są zapisywane w logach ani pokazywane w interfejsie. Klucze aplikacji nie są udostępniane osobom trzecim.</li>
+  <li>Dane z Allegro (w tym dane osobowe kupujących) wykorzystujemy wyłącznie do obsługi zwrotów i korekt naszej własnej sprzedaży. Nie przekazujemy ich osobom trzecim ani nie wysyłamy na zewnętrzne serwery.</li>
+</ul>
 
-  </div>
+<h2><span>6.</span>Kontakt</h2>
+<div class="box">Sławomir Dziedzic, TradeSport.pl<br>e-mail: <a href="mailto:slawomir.dziedzic@tradesport.pl">slawomir.dziedzic@tradesport.pl</a></div>
+
+<footer>© 2026 TradeSport.pl · Aplikacja wewnętrzna – nie jest produktem publicznym. Ostatnia aktualizacja: 22.12.2026.</footer>
+</main>
 </body>
 </html>
